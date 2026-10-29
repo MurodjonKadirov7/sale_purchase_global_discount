@@ -1,0 +1,473 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20260815\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-29 12:39+0000\n"
+"PO-Revision-Date: 2026-10-29 12:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "%(label)s - on products taxed with %(taxes)s"
+msgstr "%(label)s — %(taxes)s vergili ürünler için"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_invoice_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_purchaseorder_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_saleorder_document_global_discount
+msgid "<strong>Subtotal Before Global Discount</strong>"
+msgstr "<strong>Genel iskonto öncesi tutar</strong>"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/purchase_order.py:0
+#: code:addons/sale_purchase_global_discount/models/sale_order.py:0
+msgid "A cancelled or locked order cannot be discounted."
+msgstr "İptal edilmiş veya kilitli siparişe iskonto uygulanamaz."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+msgid ""
+"A global discount account cannot be a receivable, payable, bank, cash, "
+"credit card or off-balance account."
+msgstr ""
+"Genel iskonto hesabı alacak, borç, banka, kasa, kredi kartı veya nazım hesap"
+" olamaz."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_sale_discount
+msgid ""
+"Account and product used by the global discount on sales orders. The "
+"discount is posted on this account so it stays a distinct journal item."
+msgstr ""
+"Satış siparişlerindeki genel iskonto için kullanılan hesap ve ürün. İskonto "
+"bu hesaba işlenir ve ayrı bir yevmiye kalemi olarak kalır."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_purchase_discount
+msgid ""
+"Account used by the global discount on purchase orders. The discount is "
+"posted on this account so it stays a distinct journal item."
+msgstr ""
+"Satın alma siparişlerindeki genel iskonto için kullanılan hesap. İskonto bu "
+"hesaba işlenir ve ayrı bir yevmiye kalemi olarak kalır."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_company__sale_global_discount_account_id
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_config_settings__sale_global_discount_account_id
+msgid ""
+"Account used for the global discount lines of customer invoices. Leave empty"
+" to fall back on the account of the discount product."
+msgstr ""
+"Müşteri faturalarındaki genel iskonto satırları için kullanılan hesap. Boş "
+"bırakılırsa iskonto ürününün hesabı kullanılır."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_company__purchase_global_discount_account_id
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_config_settings__purchase_global_discount_account_id
+msgid ""
+"Account used for the global discount lines of vendor bills. Leave empty to "
+"fall back on the account of the discount product."
+msgstr ""
+"Tedarikçi faturalarındaki genel iskonto satırları için kullanılan hesap. Boş"
+" bırakılırsa iskonto ürününün hesabı kullanılır."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_order_global_discount__discount_amount
+msgid "Amount that will be taken off the order."
+msgstr "Siparişten düşülecek tutar."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Apply"
+msgstr "Uygula"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_res_company
+msgid "Companies"
+msgstr "Şirketler"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__currency_id
+msgid "Currency"
+msgstr "Kur"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__base_amount
+msgid "Current Amount"
+msgstr "Mevcut tutar"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__discount_percentage
+msgid "Discount"
+msgstr "İskonto"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Discount (%)"
+msgstr "İskonto (%)"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__discount_amount
+msgid "Discount Amount"
+msgstr "İskonto tutarı"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_global_discount_mixin__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "Enter a discount percentage or the new amount you want to reach."
+msgstr "İskonto yüzdesini veya ulaşmak istediğiniz tutarı girin."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid ""
+"Fill in either the discount percentage or the amount the\n"
+"                    order should reach: one fills in the other. The discount is\n"
+"                    spread over the order lines in proportion to their amounts.\n"
+"                    The line prices themselves are left untouched."
+msgstr ""
+"İskonto yüzdesini veya siparişin ulaşması gereken tutarı girin: diğeri "
+"otomatik doldurulur. İskonto, sipariş satırlarına tutarları oranında "
+"dağıtılır. Satır fiyatları değişmez."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__global_discount_amount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__global_discount_amount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.purchase_order_form_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_invoice_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_purchaseorder_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_saleorder_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_purchase_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_sale_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.view_order_form_global_discount
+msgid "Global Discount"
+msgstr "Genel iskonto"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "Global Discount %(percent)s%%"
+msgstr "Genel iskonto %(percent)s%%"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_global_discount_mixin
+msgid "Global Discount Mixin"
+msgstr "Genel iskonto mixin"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__global_discount_product_id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__global_discount_product_id
+msgid "Global Discount Product"
+msgstr "Genel iskonto ürünü"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_order_global_discount
+msgid "Global Discount Wizard"
+msgstr "Genel iskonto sihirbazı"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__has_discount
+msgid "Has Discount"
+msgstr "İskonto var"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__has_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__has_global_discount
+msgid "Has Global Discount"
+msgstr "Genel iskonto var"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move_line__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_global_discount_mixin__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move_line__is_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order_line__is_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order_line__is_global_discount
+msgid "Is Global Discount"
+msgstr "Genel iskonto satırı"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_account_move_line__is_global_discount
+msgid ""
+"Journal item coming from a global discount line of a sales or purchase "
+"order."
+msgstr ""
+"Bir satış veya satın alma siparişinin genel iskonto satırından gelen yevmiye"
+" kalemi."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__new_amount
+msgid "New Amount"
+msgstr "Yeni tutar"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+msgid ""
+"No global discount product is configured for %(company)s yet. Ask an "
+"administrator to set one in the Sales settings."
+msgstr ""
+"%(company)s için genel iskonto ürünü henüz ayarlanmamış. Yöneticiden satış "
+"ayarlarında belirlemesini isteyin."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__purchase_global_discount_account_id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__purchase_global_discount_account_id
+msgid "Purchase Discount Account"
+msgstr "Satın alma iskonto hesabı"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_purchase_order
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__purchase_order_id
+msgid "Purchase Order"
+msgstr "Satınalma Siparişi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Satınalma Sipariş Satırı"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Remove Discount"
+msgstr "İskontoyu kaldır"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__sale_order_id
+msgid "Sale Order"
+msgstr "Satış Siparişi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__sale_global_discount_account_id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__sale_global_discount_account_id
+msgid "Sales Discount Account"
+msgstr "Satış iskonto hesabı"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_sale_order
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Sipariş Satırı"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_company__global_discount_product_id
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_config_settings__global_discount_product_id
+msgid ""
+"Service product, invoiced on ordered quantities, carried by the generated "
+"discount lines."
+msgstr ""
+"Oluşturulan iskonto satırlarında kullanılan, sipariş edilen miktarlar "
+"üzerinden faturalanan hizmet ürünü."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_purchase_order_line__is_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_sale_order_line__is_global_discount
+msgid "Set on the lines generated by the global discount wizard."
+msgstr "Genel iskonto sihirbazının oluşturduğu satırlarda işaretlenir."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__amount_before_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__amount_before_discount
+msgid "Subtotal Before Global Discount"
+msgstr "Genel iskonto öncesi tutar"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount amount must be a number."
+msgstr "İskonto tutarı bir sayı olmalıdır."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount cannot be larger than the amount of the order."
+msgstr "İskonto sipariş tutarından büyük olamaz."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "The discount must be between 0 and 100%."
+msgstr "İskonto 0 ile 100% arasında olmalıdır."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount must be greater than zero."
+msgstr "İskonto sıfırdan büyük olmalıdır."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "The discount percentage and the new amount must be numbers."
+msgstr "İskonto yüzdesi ve yeni tutar sayı olmalıdır."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount percentage does not match the discount amount."
+msgstr "İskonto yüzdesi iskonto tutarıyla eşleşmiyor."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount percentage must be a number between 0 and 100."
+msgstr "İskonto yüzdesi 0 ile 100 arasında bir sayı olmalıdır."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid ""
+"The global discount of %(order)s is already invoiced. Credit that invoice "
+"first, then change the discount."
+msgstr ""
+"%(order)s için genel iskonto zaten faturalandı. Önce iade faturası kesin, "
+"sonra iskontoyu değiştirin."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+msgid ""
+"The global discount product must be a service invoiced on ordered "
+"quantities."
+msgstr ""
+"Genel iskonto ürünü, sipariş edilen miktarlar üzerinden faturalanan bir "
+"hizmet olmalıdır."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "The new amount cannot be larger than the current amount."
+msgstr "Yeni tutar mevcut tutardan büyük olamaz."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "There is nothing to discount on this order."
+msgstr "Bu siparişte iskonto uygulanacak bir şey yok."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid ""
+"This discount is linked to both a sales and a purchase order. Open it again "
+"from the order to discount."
+msgstr ""
+"Bu iskonto hem bir satış hem de bir satın alma siparişine bağlı. İskonto "
+"uygulanacak siparişten yeniden açın."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "This discount is not linked to any order."
+msgstr "Bu iskonto hiçbir siparişe bağlı değil."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_purchase_order__global_discount_amount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_sale_order__global_discount_amount
+msgid "Total of the global discount lines (a negative amount)."
+msgstr "Genel iskonto satırlarının toplamı (negatif tutar)."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_order_global_discount__base_amount
+msgid "Untaxed amount of the order before any global discount."
+msgstr "Siparişin genel iskonto öncesi vergisiz tutarı."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_purchase_order__amount_before_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_sale_order__amount_before_discount
+msgid "Untaxed amount of the order lines, before the global discount."
+msgstr "Sipariş satırlarının genel iskonto öncesi vergisiz tutarı."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "sale.order"
+msgstr "sale.order"

@@ -1,0 +1,473 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20260815\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-29 12:39+0000\n"
+"PO-Revision-Date: 2026-10-29 12:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "%(label)s - on products taxed with %(taxes)s"
+msgstr "%(label)s — по товарам с налогами %(taxes)s"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_invoice_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_purchaseorder_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_saleorder_document_global_discount
+msgid "<strong>Subtotal Before Global Discount</strong>"
+msgstr "<strong>Сумма до глобальной скидки</strong>"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/purchase_order.py:0
+#: code:addons/sale_purchase_global_discount/models/sale_order.py:0
+msgid "A cancelled or locked order cannot be discounted."
+msgstr "К отменённому или заблокированному заказу нельзя применить скидку."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+msgid ""
+"A global discount account cannot be a receivable, payable, bank, cash, "
+"credit card or off-balance account."
+msgstr ""
+"Счёт глобальной скидки не может быть счётом дебиторской или кредиторской "
+"задолженности, банка, кассы, кредитной карты или забалансовым счётом."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_sale_discount
+msgid ""
+"Account and product used by the global discount on sales orders. The "
+"discount is posted on this account so it stays a distinct journal item."
+msgstr ""
+"Счёт и товар, используемые глобальной скидкой в заказах на продажу. Скидка "
+"проводится по этому счёту и остаётся отдельной проводкой."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_purchase_discount
+msgid ""
+"Account used by the global discount on purchase orders. The discount is "
+"posted on this account so it stays a distinct journal item."
+msgstr ""
+"Счёт, используемый глобальной скидкой в заказах на закупку. Скидка "
+"проводится по этому счёту и остаётся отдельной проводкой."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_company__sale_global_discount_account_id
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_config_settings__sale_global_discount_account_id
+msgid ""
+"Account used for the global discount lines of customer invoices. Leave empty"
+" to fall back on the account of the discount product."
+msgstr ""
+"Счёт для строк глобальной скидки в счетах клиентам. Оставьте пустым, чтобы "
+"использовать счёт товара скидки."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_company__purchase_global_discount_account_id
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_config_settings__purchase_global_discount_account_id
+msgid ""
+"Account used for the global discount lines of vendor bills. Leave empty to "
+"fall back on the account of the discount product."
+msgstr ""
+"Счёт для строк глобальной скидки в счетах поставщиков. Оставьте пустым, "
+"чтобы использовать счёт товара скидки."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_order_global_discount__discount_amount
+msgid "Amount that will be taken off the order."
+msgstr "Сумма, которая будет вычтена из заказа."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Apply"
+msgstr "Применить"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_res_company
+msgid "Companies"
+msgstr "Компании"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_res_config_settings
+msgid "Config Settings"
+msgstr "Настройки конфигурации"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__create_uid
+msgid "Created by"
+msgstr "Создано:"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__create_date
+msgid "Created on"
+msgstr "Дата создания:"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__currency_id
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__base_amount
+msgid "Current Amount"
+msgstr "Текущая сумма"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Discard"
+msgstr "Отменить"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__discount_percentage
+msgid "Discount"
+msgstr "Скидка"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Discount (%)"
+msgstr "Скидка (%)"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__discount_amount
+msgid "Discount Amount"
+msgstr "Сумма скидки"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_global_discount_mixin__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "Enter a discount percentage or the new amount you want to reach."
+msgstr "Введите процент скидки или сумму, которую хотите получить."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid ""
+"Fill in either the discount percentage or the amount the\n"
+"                    order should reach: one fills in the other. The discount is\n"
+"                    spread over the order lines in proportion to their amounts.\n"
+"                    The line prices themselves are left untouched."
+msgstr ""
+"Укажите либо процент скидки, либо сумму, до которой нужно снизить заказ: "
+"второе значение рассчитается автоматически. Скидка распределяется по строкам"
+" заказа пропорционально их суммам. Цены в строках не меняются."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__global_discount_amount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__global_discount_amount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.purchase_order_form_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_invoice_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_purchaseorder_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_saleorder_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_purchase_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_sale_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.view_order_form_global_discount
+msgid "Global Discount"
+msgstr "Глобальная скидка"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "Global Discount %(percent)s%%"
+msgstr "Глобальная скидка %(percent)s%%"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_global_discount_mixin
+msgid "Global Discount Mixin"
+msgstr "Миксин глобальной скидки"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__global_discount_product_id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__global_discount_product_id
+msgid "Global Discount Product"
+msgstr "Товар глобальной скидки"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_order_global_discount
+msgid "Global Discount Wizard"
+msgstr "Мастер глобальной скидки"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__has_discount
+msgid "Has Discount"
+msgstr "Есть скидка"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__has_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__has_global_discount
+msgid "Has Global Discount"
+msgstr "Есть глобальная скидка"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move_line__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_global_discount_mixin__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move_line__is_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order_line__is_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order_line__is_global_discount
+msgid "Is Global Discount"
+msgstr "Строка глобальной скидки"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_account_move
+msgid "Journal Entry"
+msgstr "Запись в журнале"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_account_move_line
+msgid "Journal Item"
+msgstr "Элемент журнала"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_account_move_line__is_global_discount
+msgid ""
+"Journal item coming from a global discount line of a sales or purchase "
+"order."
+msgstr ""
+"Проводка, созданная из строки глобальной скидки заказа на продажу или "
+"закупку."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__write_uid
+msgid "Last Updated by"
+msgstr "Последнее обновление:"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего обновления:"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__new_amount
+msgid "New Amount"
+msgstr "Новая сумма"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+msgid ""
+"No global discount product is configured for %(company)s yet. Ask an "
+"administrator to set one in the Sales settings."
+msgstr ""
+"Для %(company)s ещё не настроен товар глобальной скидки. Попросите "
+"администратора указать его в настройках продаж."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__purchase_global_discount_account_id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__purchase_global_discount_account_id
+msgid "Purchase Discount Account"
+msgstr "Счёт скидки по закупкам"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_purchase_order
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__purchase_order_id
+msgid "Purchase Order"
+msgstr "Заказ на покупку"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Позиция заказа на покупку"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Remove Discount"
+msgstr "Убрать скидку"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__sale_order_id
+msgid "Sale Order"
+msgstr "Заказ на продажу"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__sale_global_discount_account_id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__sale_global_discount_account_id
+msgid "Sales Discount Account"
+msgstr "Счёт скидки по продажам"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_sale_order
+msgid "Sales Order"
+msgstr "Заказ на продажу"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Позиция заказа на продажу"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_company__global_discount_product_id
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_config_settings__global_discount_product_id
+msgid ""
+"Service product, invoiced on ordered quantities, carried by the generated "
+"discount lines."
+msgstr ""
+"Услуга со счётом по заказанному количеству, используемая в создаваемых "
+"строках скидки."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_purchase_order_line__is_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_sale_order_line__is_global_discount
+msgid "Set on the lines generated by the global discount wizard."
+msgstr "Отмечает строки, созданные мастером глобальной скидки."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__amount_before_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__amount_before_discount
+msgid "Subtotal Before Global Discount"
+msgstr "Сумма до глобальной скидки"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount amount must be a number."
+msgstr "Сумма скидки должна быть числом."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount cannot be larger than the amount of the order."
+msgstr "Скидка не может превышать сумму заказа."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "The discount must be between 0 and 100%."
+msgstr "Скидка должна быть от 0 до 100%."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount must be greater than zero."
+msgstr "Скидка должна быть больше нуля."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "The discount percentage and the new amount must be numbers."
+msgstr "Процент скидки и новая сумма должны быть числами."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount percentage does not match the discount amount."
+msgstr "Процент скидки не соответствует сумме скидки."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount percentage must be a number between 0 and 100."
+msgstr "Процент скидки должен быть числом от 0 до 100."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid ""
+"The global discount of %(order)s is already invoiced. Credit that invoice "
+"first, then change the discount."
+msgstr ""
+"Глобальная скидка по %(order)s уже выставлена в счёте. Сначала сделайте "
+"кредит-ноту, затем меняйте скидку."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+msgid ""
+"The global discount product must be a service invoiced on ordered "
+"quantities."
+msgstr ""
+"Товар глобальной скидки должен быть услугой, счёт на которую выставляется по"
+" заказанному количеству."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "The new amount cannot be larger than the current amount."
+msgstr "Новая сумма не может быть больше текущей суммы."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "There is nothing to discount on this order."
+msgstr "В этом заказе нечего дисконтировать."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid ""
+"This discount is linked to both a sales and a purchase order. Open it again "
+"from the order to discount."
+msgstr ""
+"Эта скидка связана одновременно с заказом на продажу и заказом на закупку. "
+"Откройте её заново из заказа, к которому нужно применить скидку."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "This discount is not linked to any order."
+msgstr "Эта скидка не связана ни с одним заказом."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_purchase_order__global_discount_amount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_sale_order__global_discount_amount
+msgid "Total of the global discount lines (a negative amount)."
+msgstr "Итог строк глобальной скидки (отрицательная сумма)."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_order_global_discount__base_amount
+msgid "Untaxed amount of the order before any global discount."
+msgstr "Сумма заказа без налогов до глобальной скидки."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_purchase_order__amount_before_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_sale_order__amount_before_discount
+msgid "Untaxed amount of the order lines, before the global discount."
+msgstr "Сумма строк заказа без налогов до глобальной скидки."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "sale.order"
+msgstr "sale.order"

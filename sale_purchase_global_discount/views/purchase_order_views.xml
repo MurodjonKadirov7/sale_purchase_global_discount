@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="purchase_order_form_global_discount" model="ir.ui.view">
+        <field name="name">purchase.order.form.global.discount</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Purchase has no button row under the lines, so one is added
+                 here, laid out like the sales one
+                 (sale/views/sale_order_views.xml:823). The order_line field is
+                 unique in this form (purchase/views/purchase_views.xml:242). -->
+            <xpath expr="//page[@name='products']/field[@name='order_line']" position="after">
+                <div class="float-end d-flex d-print-none gap-1 mb-2"
+                     name="po_button_below_order_lines">
+                    <button string="Global Discount"
+                            name="action_open_global_discount_wizard"
+                            type="object"
+                            class="btn btn-secondary"
+                            invisible="locked or state == 'cancel'"/>
+                </div>
+            </xpath>
+
+            <!-- Loaded for the list renderer patch that hides the discount
+                 lines (static/src/hide_global_discount_lines.js). -->
+            <xpath expr="//field[@name='order_line']/list" position="inside">
+                <field name="is_global_discount" column_invisible="1"/>
+            </xpath>
+
+            <!-- purchase.order has no 'done' state in 19; the finished orders
+                 are the locked ones (purchase/models/purchase_order.py:105-115),
+                 which is also what the lines use
+                 (purchase/views/purchase_views.xml:246). -->
+            <!-- The footer grid is "1fr auto" (web/static/src/views/form/form_controller.scss:748)
+                 and tax_totals (nolabel, no colspan) sits in the first column with
+                 its table floated right; labelled fields would put their values in
+                 the second column, to the right of the tax totals amounts. The
+                 rows are therefore one full-width cell (colspan="2"), the same
+                 markup as on the sales order. -->
+            <xpath expr="//group[hasclass('oe_subtotal_footer')]/field[@name='tax_totals']" position="before">
+                <field name="has_global_discount" invisible="1"/>
+                <div class="d-flex flex-column align-items-end" colspan="2"
+                     invisible="not has_global_discount">
+                    <div class="d-flex">
+                        <label for="amount_before_discount"/>
+                        <field name="amount_before_discount" class="w-auto"/>
+                    </div>
+                    <div class="d-flex">
+                        <label for="global_discount_amount"/>
+                        <field name="global_discount_amount" class="w-auto"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

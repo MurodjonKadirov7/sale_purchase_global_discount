@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="order_global_discount_view_form" model="ir.ui.view">
+        <field name="name">order.global.discount.form</field>
+        <field name="model">order.global.discount</field>
+        <field name="arch" type="xml">
+            <form string="Global Discount">
+                <field name="sale_order_id" invisible="1"/>
+                <field name="purchase_order_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="has_discount" invisible="1"/>
+                <div class="alert alert-info" role="alert">
+                    Fill in either the discount percentage or the amount the
+                    order should reach: one fills in the other. The discount is
+                    spread over the order lines in proportion to their amounts.
+                    The line prices themselves are left untouched.
+                </div>
+                <group>
+                    <field name="base_amount"/>
+                    <field name="discount_percentage" string="Discount (%)"/>
+                    <field name="new_amount"/>
+                    <field name="discount_amount"/>
+                </group>
+                <footer>
+                    <button string="Apply"
+                            name="action_apply"
+                            type="object"
+                            class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Remove Discount"
+                            name="action_remove"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="not has_discount"
+                            data-hotkey="w"/>
+                    <button string="Discard"
+                            special="cancel"
+                            class="btn-secondary"
+                            data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

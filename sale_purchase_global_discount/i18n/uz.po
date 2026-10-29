@@ -1,0 +1,474 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20260815\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-29 12:39+0000\n"
+"PO-Revision-Date: 2026-10-29 12:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "%(label)s - on products taxed with %(taxes)s"
+msgstr "%(label)s — %(taxes)s soliqli mahsulotlar bo'yicha"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_invoice_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_purchaseorder_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_saleorder_document_global_discount
+msgid "<strong>Subtotal Before Global Discount</strong>"
+msgstr "<strong>Global chegirmagacha summa</strong>"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/purchase_order.py:0
+#: code:addons/sale_purchase_global_discount/models/sale_order.py:0
+msgid "A cancelled or locked order cannot be discounted."
+msgstr "Bekor qilingan yoki qulflangan buyurtmaga chegirma qo'llab bo'lmaydi."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+msgid ""
+"A global discount account cannot be a receivable, payable, bank, cash, "
+"credit card or off-balance account."
+msgstr ""
+"Global chegirma hisobi debitorlik, kreditorlik, bank, kassa, kredit karta "
+"yoki balansdan tashqari hisob bo'lishi mumkin emas."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_sale_discount
+msgid ""
+"Account and product used by the global discount on sales orders. The "
+"discount is posted on this account so it stays a distinct journal item."
+msgstr ""
+"Sotuv buyurtmalaridagi global chegirma uchun ishlatiladigan hisob va "
+"mahsulot. Chegirma shu hisobga o'tkaziladi va alohida provodka bo'lib "
+"qoladi."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_purchase_discount
+msgid ""
+"Account used by the global discount on purchase orders. The discount is "
+"posted on this account so it stays a distinct journal item."
+msgstr ""
+"Xarid buyurtmalaridagi global chegirma uchun ishlatiladigan hisob. Chegirma "
+"shu hisobga o'tkaziladi va alohida provodka bo'lib qoladi."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_company__sale_global_discount_account_id
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_config_settings__sale_global_discount_account_id
+msgid ""
+"Account used for the global discount lines of customer invoices. Leave empty"
+" to fall back on the account of the discount product."
+msgstr ""
+"Mijoz hisob-fakturalaridagi global chegirma qatorlari uchun hisob. Bo'sh "
+"qoldirilsa, chegirma mahsulotining hisobi ishlatiladi."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_company__purchase_global_discount_account_id
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_config_settings__purchase_global_discount_account_id
+msgid ""
+"Account used for the global discount lines of vendor bills. Leave empty to "
+"fall back on the account of the discount product."
+msgstr ""
+"Yetkazib beruvchi hisob-fakturalaridagi global chegirma qatorlari uchun "
+"hisob. Bo'sh qoldirilsa, chegirma mahsulotining hisobi ishlatiladi."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_order_global_discount__discount_amount
+msgid "Amount that will be taken off the order."
+msgstr "Buyurtmadan ayiriladigan summa."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Apply"
+msgstr "Qo‘llash"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_res_company
+msgid "Companies"
+msgstr "Kompaniyalar"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__company_id
+msgid "Company"
+msgstr "Kompaniya"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_res_config_settings
+msgid "Config Settings"
+msgstr "Konfiguratsiya sozlamalari"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__create_uid
+msgid "Created by"
+msgstr "Yaratuvchi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__create_date
+msgid "Created on"
+msgstr "Yaratilgan sana"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__currency_id
+msgid "Currency"
+msgstr "Valyuta"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__base_amount
+msgid "Current Amount"
+msgstr "Joriy summa"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Discard"
+msgstr "Bekor qilish"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__discount_percentage
+msgid "Discount"
+msgstr "Chegirma"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Discount (%)"
+msgstr "Chegirma (%)"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__discount_amount
+msgid "Discount Amount"
+msgstr "Chegirma summasi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_global_discount_mixin__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "Enter a discount percentage or the new amount you want to reach."
+msgstr "Chegirma foizini yoki erishmoqchi bo'lgan summani kiriting."
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid ""
+"Fill in either the discount percentage or the amount the\n"
+"                    order should reach: one fills in the other. The discount is\n"
+"                    spread over the order lines in proportion to their amounts.\n"
+"                    The line prices themselves are left untouched."
+msgstr ""
+"Chegirma foizini yoki buyurtma tushishi kerak bo'lgan summani kiriting: "
+"ikkinchisi avtomatik hisoblanadi. Chegirma buyurtma qatorlariga ularning "
+"summasiga mutanosib taqsimlanadi. Qatorlardagi narxlar o'zgarmaydi."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__global_discount_amount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__global_discount_amount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.purchase_order_form_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_invoice_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_purchaseorder_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.report_saleorder_document_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_purchase_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.res_config_settings_view_form_sale_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.view_order_form_global_discount
+msgid "Global Discount"
+msgstr "Global chegirma"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "Global Discount %(percent)s%%"
+msgstr "Global chegirma %(percent)s%%"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_global_discount_mixin
+msgid "Global Discount Mixin"
+msgstr "Global chegirma miksini"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__global_discount_product_id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__global_discount_product_id
+msgid "Global Discount Product"
+msgstr "Global chegirma mahsuloti"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_order_global_discount
+msgid "Global Discount Wizard"
+msgstr "Global chegirma ustasi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__has_discount
+msgid "Has Discount"
+msgstr "Chegirma bor"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__has_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__has_global_discount
+msgid "Has Global Discount"
+msgstr "Global chegirma bor"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move_line__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_global_discount_mixin__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_account_move_line__is_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order_line__is_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order_line__is_global_discount
+msgid "Is Global Discount"
+msgstr "Global chegirma qatori"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_account_move
+msgid "Journal Entry"
+msgstr "Jurnal yozuvi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_account_move_line
+msgid "Journal Item"
+msgstr "Jurnal elementi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_account_move_line__is_global_discount
+msgid ""
+"Journal item coming from a global discount line of a sales or purchase "
+"order."
+msgstr ""
+"Sotuv yoki xarid buyurtmasining global chegirma qatoridan yaratilgan jurnal "
+"yozuvi."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__write_uid
+msgid "Last Updated by"
+msgstr "Oxirgi yangilagan shaxs"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__write_date
+msgid "Last Updated on"
+msgstr "Oxirgi yangilangan sana"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__new_amount
+msgid "New Amount"
+msgstr "Yangi summa"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+msgid ""
+"No global discount product is configured for %(company)s yet. Ask an "
+"administrator to set one in the Sales settings."
+msgstr ""
+"%(company)s uchun global chegirma mahsuloti hali sozlanmagan. "
+"Administratordan uni sotuv sozlamalarida belgilashni so'rang."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__purchase_global_discount_account_id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__purchase_global_discount_account_id
+msgid "Purchase Discount Account"
+msgstr "Xarid chegirmasi hisobi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_purchase_order
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__purchase_order_id
+msgid "Purchase Order"
+msgstr "Xarid buyurtmasi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Xarid buyurtmasi qatori"
+
+#. module: sale_purchase_global_discount
+#: model_terms:ir.ui.view,arch_db:sale_purchase_global_discount.order_global_discount_view_form
+msgid "Remove Discount"
+msgstr "Chegirmani olib tashlash"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_order_global_discount__sale_order_id
+msgid "Sale Order"
+msgstr "Sotish buyurtmasi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_company__sale_global_discount_account_id
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_res_config_settings__sale_global_discount_account_id
+msgid "Sales Discount Account"
+msgstr "Sotuv chegirmasi hisobi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_sale_order
+msgid "Sales Order"
+msgstr "Sotish buyurtmasi"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model,name:sale_purchase_global_discount.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Sotish buyurtmasi qatori"
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_company__global_discount_product_id
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_res_config_settings__global_discount_product_id
+msgid ""
+"Service product, invoiced on ordered quantities, carried by the generated "
+"discount lines."
+msgstr ""
+"Yaratiladigan chegirma qatorlarida ishlatiladigan, buyurtma qilingan miqdor "
+"bo'yicha hisob-faktura qilinadigan xizmat."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_purchase_order_line__is_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_sale_order_line__is_global_discount
+msgid "Set on the lines generated by the global discount wizard."
+msgstr "Global chegirma oynasi yaratgan qatorlarda belgilanadi."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_purchase_order__amount_before_discount
+#: model:ir.model.fields,field_description:sale_purchase_global_discount.field_sale_order__amount_before_discount
+msgid "Subtotal Before Global Discount"
+msgstr "Global chegirmagacha summa"
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount amount must be a number."
+msgstr "Chegirma summasi son bo'lishi kerak."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount cannot be larger than the amount of the order."
+msgstr "Chegirma buyurtma summasidan katta bo'la olmaydi."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "The discount must be between 0 and 100%."
+msgstr "Chegirma 0 va 100% orasida bo'lishi kerak."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount must be greater than zero."
+msgstr "Chegirma noldan katta bo'lishi kerak."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "The discount percentage and the new amount must be numbers."
+msgstr "Chegirma foizi va yangi summa son bo'lishi kerak."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount percentage does not match the discount amount."
+msgstr "Chegirma foizi chegirma summasiga mos kelmaydi."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "The discount percentage must be a number between 0 and 100."
+msgstr "Chegirma foizi 0 dan 100 gacha bo'lgan son bo'lishi kerak."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid ""
+"The global discount of %(order)s is already invoiced. Credit that invoice "
+"first, then change the discount."
+msgstr ""
+"%(order)s bo'yicha global chegirma allaqachon hisob-fakturaga chiqarilgan. "
+"Avval kredit-nota qiling, keyin chegirmani o'zgartiring."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/res_company.py:0
+msgid ""
+"The global discount product must be a service invoiced on ordered "
+"quantities."
+msgstr ""
+"Global chegirma mahsuloti buyurtma qilingan miqdor bo'yicha hisob-faktura "
+"qilinadigan xizmat bo'lishi kerak."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "The new amount cannot be larger than the current amount."
+msgstr "Yangi summa joriy summadan katta bo'lishi mumkin emas."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "There is nothing to discount on this order."
+msgstr "Bu buyurtmada chegirma qo'llash uchun hech narsa yo'q."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid ""
+"This discount is linked to both a sales and a purchase order. Open it again "
+"from the order to discount."
+msgstr ""
+"Bu chegirma bir vaqtda sotuv va xarid buyurtmasiga bog'langan. Uni chegirma "
+"beriladigan buyurtmadan qaytadan oching."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/wizard/order_global_discount.py:0
+msgid "This discount is not linked to any order."
+msgstr "Bu chegirma hech qanday buyurtmaga bog'lanmagan."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_purchase_order__global_discount_amount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_sale_order__global_discount_amount
+msgid "Total of the global discount lines (a negative amount)."
+msgstr "Global chegirma qatorlarining jami (manfiy summa)."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_order_global_discount__base_amount
+msgid "Untaxed amount of the order before any global discount."
+msgstr "Buyurtmaning global chegirmagacha soliqsiz summasi."
+
+#. module: sale_purchase_global_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_purchase_order__amount_before_discount
+#: model:ir.model.fields,help:sale_purchase_global_discount.field_sale_order__amount_before_discount
+msgid "Untaxed amount of the order lines, before the global discount."
+msgstr "Buyurtma qatorlarining global chegirmagacha soliqsiz summasi."
+
+#. module: sale_purchase_global_discount
+#. odoo-python
+#: code:addons/sale_purchase_global_discount/models/global_discount_mixin.py:0
+msgid "sale.order"
+msgstr "sale.order"

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Sales settings: sale/wizard/res_config_settings_views.xml:221
+         (block name="invoicing_setting_container"). -->
+    <record id="res_config_settings_view_form_sale_discount" model="ir.ui.view">
+        <field name="name">res.config.settings.form.sale.global.discount</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='invoicing_setting_container']" position="inside">
+                <setting id="sale_global_discount_setting"
+                         string="Global Discount"
+                         help="Account and product used by the global discount on sales orders. The discount is posted on this account so it stays a distinct journal item.">
+                    <div class="content-group mt-2">
+                        <div class="row">
+                            <label for="sale_global_discount_account_id" class="col-lg-4 o_light_label"/>
+                            <field name="sale_global_discount_account_id"
+                                   options="{'no_create': True}"/>
+                        </div>
+                        <div class="row">
+                            <label for="global_discount_product_id" class="col-lg-4 o_light_label"/>
+                            <field name="global_discount_product_id"
+                                   options="{'no_create': True}"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Purchase settings: purchase/views/res_config_settings_views.xml:41
+         (block name="invoicing_settings_container"). -->
+    <record id="res_config_settings_view_form_purchase_discount" model="ir.ui.view">
+        <field name="name">res.config.settings.form.purchase.global.discount</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='invoicing_settings_container']" position="inside">
+                <setting id="purchase_global_discount_setting"
+                         string="Global Discount"
+                         help="Account used by the global discount on purchase orders. The discount is posted on this account so it stays a distinct journal item.">
+                    <div class="content-group mt-2">
+                        <div class="row">
+                            <label for="purchase_global_discount_account_id" class="col-lg-4 o_light_label"/>
+                            <field name="purchase_global_discount_account_id"
+                                   options="{'no_create': True}"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

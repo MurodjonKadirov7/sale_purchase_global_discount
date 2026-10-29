@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The discount lines are kept off the printed documents (see
+         _get_order_lines_to_report / _get_move_lines_to_report and the
+         purchase filter below). The discount is printed once, in the totals,
+         and only when there is one. -->
+
+    <template id="report_saleorder_document_global_discount"
+              inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@id='total']//table[hasclass('o_total_table')]/t[@t-call='sale.document_tax_totals']" position="before">
+            <t t-if="doc.has_global_discount">
+                <tr class="border-black o_subtotal">
+                    <td><strong>Subtotal Before Global Discount</strong></td>
+                    <td class="text-end"><span t-field="doc.amount_before_discount"/></td>
+                </tr>
+                <tr>
+                    <td>Global Discount</td>
+                    <td class="text-end"><span t-field="doc.global_discount_amount"/></td>
+                </tr>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="report_invoice_document_global_discount"
+              inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='total']//table[hasclass('o_total_table')]/t[@t-call='account.document_tax_totals']" position="before">
+            <t t-set="global_discount_amount" t-value="sum(o.invoice_line_ids.filtered('is_global_discount').mapped('price_subtotal'))"/>
+            <t t-if="not o.currency_id.is_zero(global_discount_amount)">
+                <tr class="border-black o_subtotal">
+                    <td><strong>Subtotal Before Global Discount</strong></td>
+                    <td class="text-end">
+                        <span t-out="o.amount_untaxed - global_discount_amount"
+                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Global Discount</td>
+                    <td class="text-end">
+                        <span t-out="global_discount_amount"
+                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                    </td>
+                </tr>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="report_purchaseorder_document_global_discount"
+              inherit_id="purchase.report_purchaseorder_document">
+        <!-- purchase loops over its lines inline, straight under the tbody
+             (purchase/report/purchase_order_templates.xml:67-70). The loop
+             is targeted rather than the `filtered_lines` variable it reads
+             in this source: that variable is not in every 19.0 build (the
+             staging server has the loop, not the variable). -->
+        <xpath expr="//tbody/t[@t-foreach][@t-as='line']" position="attributes">
+            <attribute name="t-foreach">o.order_line.filtered(lambda l: not l.is_global_discount and (l.display_type or l.product_qty != 0))</attribute>
+        </xpath>
+        <xpath expr="//div[@id='total']//t[@t-call='purchase.document_tax_totals']" position="before">
+            <t t-if="o.has_global_discount">
+                <tr class="border-black o_subtotal">
+                    <td><strong>Subtotal Before Global Discount</strong></td>
+                    <td class="text-end"><span t-field="o.amount_before_discount"/></td>
+                </tr>
+                <tr>
+                    <td>Global Discount</td>
+                    <td class="text-end"><span t-field="o.global_discount_amount"/></td>
+                </tr>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

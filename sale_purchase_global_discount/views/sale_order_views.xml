@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_global_discount" model="ir.ui.view">
+        <field name="name">sale.order.form.global.discount</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Button sits with the other buttons under the order lines
+                 (sale/views/sale_order_views.xml:823). -->
+            <xpath expr="//div[@name='so_button_below_order_lines']" position="inside">
+                <button string="Global Discount"
+                        name="action_open_global_discount_wizard"
+                        type="object"
+                        class="btn btn-secondary"
+                        invisible="locked or state == 'cancel'"/>
+            </xpath>
+
+            <!-- Loaded for the list renderer patch that hides the discount
+                 lines (static/src/hide_global_discount_lines.js). -->
+            <xpath expr="//field[@name='order_line']/list" position="inside">
+                <field name="is_global_discount" column_invisible="1"/>
+            </xpath>
+
+            <!-- Discount and the amount it was computed on, right above the
+                 standard totals widget (group name="sale_total"), the way
+                 account puts amount_residual in its own subtotal footer
+                 (account/views/account_move_views.xml:1364).
+                 sale_total is "d-flex flex-column" (sale/views/sale_order_views.xml:847),
+                 so plain labelled fields would put each label above its value;
+                 each label/value pair is therefore kept on one row in a div. -->
+            <xpath expr="//group[@name='sale_total']/field[@name='tax_totals']" position="before">
+                <field name="has_global_discount" invisible="1"/>
+                <div class="d-flex flex-column align-items-end" colspan="2"
+                     invisible="not has_global_discount">
+                    <div class="d-flex">
+                        <label for="amount_before_discount"/>
+                        <field name="amount_before_discount" class="w-auto"/>
+                    </div>
+                    <div class="d-flex">
+                        <label for="global_discount_amount"/>
+                        <field name="global_discount_amount" class="w-auto"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

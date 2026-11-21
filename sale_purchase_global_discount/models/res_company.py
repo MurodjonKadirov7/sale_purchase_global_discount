@@ -112,7 +112,7 @@ class ResCompany(models.Model):
             "purchase_ok": True,
             # Sellable too: the product ends up on sales order lines, whose
             # product domain is [('sale_ok', '=', True)]
-            # (sale/models/sale_order_line.py:360-361).
+            # (sale/models/sale_order_line.py:473).
             "sale_ok": True,
             "taxes_id": None,
             "supplier_taxes_id": None,

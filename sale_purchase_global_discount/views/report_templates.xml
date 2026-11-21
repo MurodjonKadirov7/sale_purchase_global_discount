@@ -48,9 +48,9 @@
     <template id="report_purchaseorder_document_global_discount"
               inherit_id="purchase.report_purchaseorder_document">
         <!-- purchase loops over its lines inline, straight under the tbody
-             (purchase/report/purchase_order_templates.xml:67-70). The loop
+             (purchase/report/purchase_order_templates.xml:69-70). The loop
              is targeted rather than the `filtered_lines` variable it reads
-             in this source: that variable is not in every 19.0 build (the
+             in this source: that variable is not in every build (the
              staging server has the loop, not the variable). -->
         <xpath expr="//tbody/t[@t-foreach][@t-as='line']" position="attributes">
             <attribute name="t-foreach">o.order_line.filtered(lambda l: not l.is_global_discount and (l.display_type or l.product_qty != 0))</attribute>

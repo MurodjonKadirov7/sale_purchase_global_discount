@@ -7,7 +7,7 @@ class AccountMove(models.Model):
     _inherit = "account.move"
 
     def _get_move_lines_to_report(self):
-        # The invoice PDF (account/views/report_invoice.xml:168) prints these
+        # The invoice PDF (account/views/report_invoice.xml:152) prints these
         # lines. The discount is not one of them: it is printed once, in the
         # totals.
         return super()._get_move_lines_to_report().filtered(

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Sales settings: sale/wizard/res_config_settings_views.xml:221
+    <!-- Sales settings: sale/views/res_config_settings_views.xml:184
          (block name="invoicing_setting_container"). -->
     <record id="res_config_settings_view_form_sale_discount" model="ir.ui.view">
         <field name="name">res.config.settings.form.sale.global.discount</field>

@@ -9,9 +9,10 @@ class SaleOrder(models.Model):
     _inherit = ["sale.order", "global.discount.mixin"]
 
     # Declared here rather than on the mixin: a Monetary field needs its
-    # currency field on the same model (odoo/orm/fields_numeric.py:230-233).
-    # The label may not be "Amount Before Discount", already taken by
-    # amount_undiscounted (sale/models/sale_order.py:295).
+    # currency field on the same model (odoo/orm/fields_numeric.py:237-245).
+    # The label is not "Amount Before Discount": 19.0 uses it for
+    # amount_undiscounted (no longer in 20.0 sale/models/sale_order.py), and
+    # the store page and translations read this one.
     amount_before_discount = fields.Monetary(
         string="Subtotal Before Global Discount",
         compute="_compute_global_discount_amounts",
@@ -33,8 +34,8 @@ class SaleOrder(models.Model):
     def _global_discount_check_editable(self):
         self.ensure_one()
         # A cancelled or locked order refuses any change on its lines
-        # (sale/models/sale_order.py:2260-2270,
-        # sale/models/sale_order_line.py:1404-1420).
+        # (sale/models/sale_order.py:2706-2712,
+        # sale/models/sale_order_line.py:1831-1900).
         if self._is_readonly():
             raise UserError(_(
                 "A cancelled or locked order cannot be discounted."
@@ -43,11 +44,11 @@ class SaleOrder(models.Model):
     def _global_discount_lines_deletable(self):
         self.ensure_one()
         # Lines of a confirmed order cannot be deleted
-        # (sale/models/sale_order_line.py:1465-1470).
+        # (sale/models/sale_order_line.py:1941-1960).
         return self.state != "sale"
 
     def _get_order_lines_to_report(self):
-        # The quotation PDF (sale/report/ir_actions_report_templates.xml:88)
+        # The quotation PDF (sale/report/ir_actions_report_templates.xml:98)
         # prints these lines. The discount is not one of them: it is printed
         # once, in the totals.
         return super()._get_order_lines_to_report().filtered(
@@ -98,7 +99,7 @@ class SaleOrderLine(models.Model):
             account = self.company_id.sale_global_discount_account_id
             if account:
                 # Same fiscal mapping core applies to the product account
-                # (account/models/account_move_line.py:655).
+                # (account/models/account_move_line.py:777).
                 account = self.order_id.fiscal_position_id.map_account(account)
                 values["account_id"] = account.id
         return values

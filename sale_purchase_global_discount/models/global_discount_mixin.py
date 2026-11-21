@@ -21,8 +21,8 @@ class GlobalDiscountMixin(models.AbstractModel):
     The three fields fed by `_compute_global_discount_amounts` are declared on
     sale.order and purchase.order, not here: a Monetary field asserts that its
     currency field exists on the very model it is declared on
-    (odoo/orm/fields_numeric.py:230-233), and abstract models go through the
-    same field setup as the others (odoo/orm/model_classes.py:319-323), so a
+    (odoo/orm/fields_numeric.py:237-245), and abstract models go through the
+    same field setup as the others (odoo/orm/model_classes.py:543-550), so a
     Monetary on this mixin would break the registry.
     """
 
@@ -136,8 +136,8 @@ class GlobalDiscountMixin(models.AbstractModel):
                 continue
             order._global_discount_check_editable()
             # qty_invoiced is net of the credit notes made from the invoice
-            # (sale/models/sale_order_line.py:1007-1017,
-            # purchase/models/purchase_order_line.py:190-200), so a credited
+            # (sale/models/sale_order_line.py:1269-1282,
+            # purchase/models/purchase_order_line.py:211-221), so a credited
             # discount can be changed again.
             invoiced = discount_lines.filtered(
                 lambda line: not float_is_zero(
@@ -157,8 +157,8 @@ class GlobalDiscountMixin(models.AbstractModel):
             else:
                 # Core forbids deleting a line of a confirmed order and asks
                 # for the quantity to be set to zero instead
-                # (sale/models/sale_order_line.py:1472-1476,
-                # purchase/models/purchase_order_line.py:327-332). The emptied
+                # (sale/models/sale_order_line.py:1968-1975,
+                # purchase/models/purchase_order_line.py:463-468). The emptied
                 # lines stay as the audit trail of the previous discount.
                 discount_lines.write(order._global_discount_zeroed_line_vals())
         return True
@@ -168,7 +168,7 @@ class GlobalDiscountMixin(models.AbstractModel):
 
         `amount` is the positive amount to take off the *untaxed* total of the
         order. The generated lines are negative and split per tax combination
-        by the core engine (account_tax.py:3947), so taxes stay correct
+        by the core engine (account_tax.py:3828), so taxes stay correct
         whatever the mix of tax rates on the order.
         """
         self.ensure_one()
@@ -230,8 +230,8 @@ class GlobalDiscountMixin(models.AbstractModel):
         AccountTax._round_base_lines_tax_details(tax_base_lines, order.company_id)
 
         # The engine reads a 'fixed' amount as a tax *included* amount
-        # (account_tax.py:3698-3701 totals `total_excluded + tax_amount`, used
-        # as the divisor at 3729), while the wizard reasons on the untaxed
+        # (account_tax.py:3583-3585 totals `total_excluded + tax_amount`, used
+        # as the divisor at 3610), while the wizard reasons on the untaxed
         # total. Passing the ratio instead keeps the untaxed reduction exactly
         # equal to what was asked for, taxed lines or not.
         ratio = amount / base_amount * 100.0
@@ -300,8 +300,8 @@ class GlobalDiscountMixin(models.AbstractModel):
                 "product_qty")
 
         # price_unit is stored unrounded (min_display_digits only,
-        # sale/models/sale_order_line.py:180,
-        # purchase/models/purchase_order_line.py:40), so the values written
+        # sale/models/sale_order_line.py:220,
+        # purchase/models/purchase_order_line.py:52), so the values written
         # come back as they were and compare exactly.
         def signature(values):
             return tuple(

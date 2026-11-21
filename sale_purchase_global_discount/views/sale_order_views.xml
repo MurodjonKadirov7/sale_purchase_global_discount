@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <!-- Button sits with the other buttons under the order lines
-                 (sale/views/sale_order_views.xml:823). -->
+                 (sale/views/sale_order_views.xml:985-988). -->
             <xpath expr="//div[@name='so_button_below_order_lines']" position="inside">
                 <button string="Global Discount"
                         name="action_open_global_discount_wizard"
@@ -25,8 +25,8 @@
             <!-- Discount and the amount it was computed on, right above the
                  standard totals widget (group name="sale_total"), the way
                  account puts amount_residual in its own subtotal footer
-                 (account/views/account_move_views.xml:1364).
-                 sale_total is "d-flex flex-column" (sale/views/sale_order_views.xml:847),
+                 (account/views/account_move_views.xml:1522).
+                 sale_total is "d-flex flex-column" (sale/views/sale_order_views.xml:1018),
                  so plain labelled fields would put each label above its value;
                  each label/value pair is therefore kept on one row in a div. -->
             <xpath expr="//group[@name='sale_total']/field[@name='tax_totals']" position="before">

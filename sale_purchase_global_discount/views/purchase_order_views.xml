@@ -7,11 +7,14 @@
         <field name="inherit_id" ref="purchase.purchase_order_form"/>
         <field name="arch" type="xml">
             <!-- Purchase has no button row under the lines, so one is added
-                 here, laid out like the sales one
-                 (sale/views/sale_order_views.xml:823). The order_line field is
-                 unique in this form (purchase/views/purchase_views.xml:242). -->
+                 here (the sales one: sale/views/sale_order_views.xml:985-988).
+                 The order_line field is unique in this form
+                 (purchase/views/purchase_views.xml:248). Not floated: in 20.0
+                 the note/totals group follows right after the lines
+                 (purchase/views/purchase_views.xml:413-420) and a floated
+                 button would sit next to the totals. -->
             <xpath expr="//page[@name='products']/field[@name='order_line']" position="after">
-                <div class="float-end d-flex d-print-none gap-1 mb-2"
+                <div class="d-flex justify-content-end d-print-none gap-1 my-2"
                      name="po_button_below_order_lines">
                     <button string="Global Discount"
                             name="action_open_global_discount_wizard"
@@ -27,11 +30,11 @@
                 <field name="is_global_discount" column_invisible="1"/>
             </xpath>
 
-            <!-- purchase.order has no 'done' state in 19; the finished orders
-                 are the locked ones (purchase/models/purchase_order.py:105-115),
+            <!-- purchase.order has no 'done' state since 19; the finished orders
+                 are the locked ones (purchase/models/purchase_order.py:108-119),
                  which is also what the lines use
-                 (purchase/views/purchase_views.xml:246). -->
-            <!-- The footer grid is "1fr auto" (web/static/src/views/form/form_controller.scss:748)
+                 (purchase/views/purchase_views.xml:253). -->
+            <!-- The footer grid is "1fr auto" (web/static/src/views/form/form_controller.scss:723-724)
                  and tax_totals (nolabel, no colspan) sits in the first column with
                  its table floated right; labelled fields would put their values in
                  the second column, to the right of the tax totals amounts. The

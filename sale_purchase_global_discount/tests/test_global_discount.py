@@ -101,7 +101,7 @@ class TestGlobalDiscount(AccountTestInvoicingCommon):
                     'product_id': self.service.id,
                     'name': 'line',
                     'product_qty': 1.0,
-                    'product_uom_id': self.service.uom_id.id,
+                    'uom_id': self.service.uom_id.id,
                     'price_unit': price,
                     'tax_ids': [Command.set(taxes.ids if taxes else [])],
                 })
@@ -297,8 +297,8 @@ class TestGlobalDiscount(AccountTestInvoicingCommon):
     def test_purchase_discount_line_keeps_the_manual_price_guard(self):
         """purchase.order.line.create copies price_unit into
         technical_price_unit when the latter is falsy
-        (purchase/models/purchase_order_line.py:294-295), which cancels the
-        "price set by hand" guard of the price compute (line 407) and lets a
+        (purchase/models/purchase_order_line.py:420-421), which cancels the
+        "price set by hand" guard of the price compute (line 544) and lets a
         later write reprice the discount off the vendor price."""
         po = self._purchase_order([(1000.0, None)])
         po.apply_global_discount(amount=100.0)

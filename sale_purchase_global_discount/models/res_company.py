@@ -4,13 +4,17 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 
-# Same account types as core's product account fields
-# (account/models/product.py ACCOUNT_DOMAIN).
+# Same accounts as core's product account fields
+# (account/models/product.py:10 ACCOUNT_DOMAIN): 18.0 still has deprecated
+# accounts, which are left out too.
 EXCLUDED_ACCOUNT_TYPES = (
     "asset_receivable", "liability_payable", "asset_cash",
     "liability_credit_card", "off_balance",
 )
-GLOBAL_DISCOUNT_ACCOUNT_DOMAIN = "[('account_type', 'not in', %r)]" % (EXCLUDED_ACCOUNT_TYPES,)
+GLOBAL_DISCOUNT_ACCOUNT_DOMAIN = (
+    "['&', ('deprecated', '=', False), ('account_type', 'not in', %r)]"
+    % (EXCLUDED_ACCOUNT_TYPES,)
+)
 
 
 class ResCompany(models.Model):
@@ -94,9 +98,9 @@ class ResCompany(models.Model):
         if not (
             Product.has_access("create")
             and self.has_access("write")
-            and self._has_field_access(
-                self._fields["global_discount_product_id"], "write"
-            )
+            # 18.0 has no _has_field_access; field groups are checked the
+            # way check_field_access_rights does (odoo/models.py:3796)
+            and self._fields["global_discount_product_id"].is_accessible(self.env)
         ):
             raise UserError(_(
                 "No global discount product is configured for %(company)s "
@@ -112,7 +116,7 @@ class ResCompany(models.Model):
             "purchase_ok": True,
             # Sellable too: the product ends up on sales order lines, whose
             # product domain is [('sale_ok', '=', True)]
-            # (sale/models/sale_order_line.py:360-361).
+            # (sale/models/sale_order_line.py:90).
             "sale_ok": True,
             "taxes_id": None,
             "supplier_taxes_id": None,

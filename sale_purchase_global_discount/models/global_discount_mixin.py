@@ -15,15 +15,16 @@ class GlobalDiscountMixin(models.AbstractModel):
     everything except the per-line values can be written once. The hooks
     `_global_discount_line_vals`, `_global_discount_product`,
     `_global_discount_check_editable`, `_global_discount_lines_deletable`,
-    `_global_discount_zeroed_line_vals` and `_global_discount_post_create`
-    carry the differences.
+    `_global_discount_zeroed_line_vals`, `_global_discount_tax_field`,
+    `_global_discount_qty_field` and `_global_discount_post_create` carry the
+    differences.
 
     The three fields fed by `_compute_global_discount_amounts` are declared on
     sale.order and purchase.order, not here: a Monetary field asserts that its
     currency field exists on the very model it is declared on
-    (odoo/orm/fields_numeric.py:230-233), and abstract models go through the
-    same field setup as the others (odoo/orm/model_classes.py:319-323), so a
-    Monetary on this mixin would break the registry.
+    (odoo/fields.py:1737-1745), and abstract models go through the same field
+    setup as the others (odoo/models.py:3716), so a Monetary on this mixin
+    would break the registry.
     """
 
     _name = "global.discount.mixin"
@@ -31,7 +32,7 @@ class GlobalDiscountMixin(models.AbstractModel):
 
     # Sequence used for the generated discount lines: high enough to keep them
     # at the bottom of the order, mirroring core's discount wizard
-    # (sale/wizard/sale_order_discount.py:_prepare_global_discount_so_lines).
+    # (sale/wizard/sale_order_discount.py:63).
     _GLOBAL_DISCOUNT_SEQUENCE = 999
 
     @api.depends(
@@ -69,9 +70,19 @@ class GlobalDiscountMixin(models.AbstractModel):
             lambda line: not line.display_type and not line.is_global_discount
         )
 
-    def _global_discount_line_vals(self, base_line, description):
-        """Values of one discount line. Implemented per model, because the
-        quantity field differs (product_uom_qty vs product_qty)."""
+    def _global_discount_line_vals(self, product, taxes, discount, description):
+        """Values of one discount line taking `discount` (positive, in the
+        price convention of `taxes`) off the order. Implemented per model,
+        because the quantity, unit and tax fields differ."""
+        raise NotImplementedError
+
+    def _global_discount_tax_field(self):
+        """Name of the taxes field of the order lines (18.0: sale tax_id,
+        purchase taxes_id)."""
+        raise NotImplementedError
+
+    def _global_discount_qty_field(self):
+        """Name of the ordered quantity field of the order lines."""
         raise NotImplementedError
 
     def _global_discount_product(self):
@@ -128,7 +139,7 @@ class GlobalDiscountMixin(models.AbstractModel):
         """Drop the generated discount lines. Kept separate from applying so
         the wizard can offer it on its own."""
         uom_precision = self.env["decimal.precision"].precision_get(
-            "Product Unit"
+            "Product Unit of Measure"
         )
         for order in self:
             discount_lines = order._global_discount_lines()
@@ -136,8 +147,8 @@ class GlobalDiscountMixin(models.AbstractModel):
                 continue
             order._global_discount_check_editable()
             # qty_invoiced is net of the credit notes made from the invoice
-            # (sale/models/sale_order_line.py:1007-1017,
-            # purchase/models/purchase_order_line.py:190-200), so a credited
+            # (sale/models/sale_order_line.py:946-963,
+            # purchase/models/purchase_order_line.py:131-150), so a credited
             # discount can be changed again.
             invoiced = discount_lines.filtered(
                 lambda line: not float_is_zero(
@@ -157,8 +168,8 @@ class GlobalDiscountMixin(models.AbstractModel):
             else:
                 # Core forbids deleting a line of a confirmed order and asks
                 # for the quantity to be set to zero instead
-                # (sale/models/sale_order_line.py:1472-1476,
-                # purchase/models/purchase_order_line.py:327-332). The emptied
+                # (sale/models/sale_order_line.py:1393-1397,
+                # purchase/models/purchase_order_line.py:227-231). The emptied
                 # lines stay as the audit trail of the previous discount.
                 discount_lines.write(order._global_discount_zeroed_line_vals())
         return True
@@ -168,8 +179,8 @@ class GlobalDiscountMixin(models.AbstractModel):
 
         `amount` is the positive amount to take off the *untaxed* total of the
         order. The generated lines are negative and split per tax combination
-        by the core engine (account_tax.py:3947), so taxes stay correct
-        whatever the mix of tax rates on the order.
+        (see _global_discount_split), so taxes stay correct whatever the mix
+        of tax rates on the order.
         """
         self.ensure_one()
         self._global_discount_check_editable()
@@ -219,49 +230,25 @@ class GlobalDiscountMixin(models.AbstractModel):
         order = self.with_company(self.company_id).with_context(
             lang=self._global_discount_lang()
         )
-        AccountTax = order.env["account.tax"]
         product = order._global_discount_product()
-
-        tax_base_lines = [
-            line._prepare_base_line_for_taxes_computation()
-            for line in order._global_discount_base_lines()
-        ]
-        AccountTax._add_tax_details_in_base_lines(tax_base_lines, order.company_id)
-        AccountTax._round_base_lines_tax_details(tax_base_lines, order.company_id)
-
-        # The engine reads a 'fixed' amount as a tax *included* amount
-        # (account_tax.py:3698-3701 totals `total_excluded + tax_amount`, used
-        # as the divisor at 3729), while the wizard reasons on the untaxed
-        # total. Passing the ratio instead keeps the untaxed reduction exactly
-        # equal to what was asked for, taxed lines or not.
-        ratio = amount / base_amount * 100.0
-        discount_base_lines = AccountTax._prepare_global_discount_lines(
-            base_lines=tax_base_lines,
-            company=order.company_id,
-            amount_type="percent",
-            amount=ratio,
-            computation_key=f"global_discount,{order.id}",
-            grouping_function=lambda base_line: {"product_id": product},
-        )
-
-        if not discount_base_lines:
-            # Defensive: an empty command list on a one2many is a no-op, but
-            # nothing was discounted then, so say it instead of staying silent.
+        ratio = amount / base_amount
+        groups = order._global_discount_split(amount, ratio, currency, product)
+        if not groups:
             raise UserError(_("There is nothing to discount on this order."))
 
         # More than one combination means the discount had to be split; the
         # label then has to name the taxes so the split is readable.
-        split = len({
-            base_line["tax_ids"] for base_line in discount_base_lines
-        }) > 1
+        split = len(groups) > 1
         lines_vals = [
             order._global_discount_line_vals(
-                base_line,
+                product,
+                taxes,
+                discount,
                 order._global_discount_description(
-                    percentage or ratio, base_line["tax_ids"], split
+                    percentage or ratio * 100.0, taxes, split
                 ),
             )
-            for base_line in discount_base_lines
+            for taxes, discount in groups
         ]
         # Same discount asked again (double click, "Apply" on an unchanged
         # dialog): nothing to do. Replacing it anyway would, on a confirmed
@@ -275,6 +262,53 @@ class GlobalDiscountMixin(models.AbstractModel):
         order.order_line = [Command.create(vals) for vals in lines_vals]
         order._global_discount_post_create(order._global_discount_lines())
         return True
+
+    def _global_discount_split(self, amount, ratio, currency, product):
+        """The discount per tax combination, as [(taxes, discount)].
+
+        18.0 has no AccountTax._prepare_global_discount_lines (it came with
+        19.0), so this follows core's own discount wizard of 18.0
+        (sale/wizard/sale_order_discount.py:116-126): the lines are grouped by
+        taxes, fixed taxes left out, and each group is discounted on its
+        prices as entered - tax included or not, like the lines themselves -
+        so the untaxed amount of every group goes down by `ratio`. The amounts
+        are rounded to the currency and the rounding left over is put on the
+        largest group, so the untaxed total goes down by `amount` exactly.
+        """
+        self.ensure_one()
+        tax_field = self._global_discount_tax_field()
+        qty_field = self._global_discount_qty_field()
+        totals = {}
+        for line in self._global_discount_base_lines():
+            taxes = line[tax_field].flatten_taxes_hierarchy()
+            taxes -= taxes.filtered(lambda tax: tax.amount_type == "fixed")
+            price = line.price_unit * (1 - (line.discount or 0.0) / 100.0)
+            entered, untaxed = totals.get(taxes, (0.0, 0.0))
+            totals[taxes] = (
+                entered + price * line[qty_field],
+                untaxed + line.price_subtotal,
+            )
+        groups = [
+            [taxes, currency.round(entered * ratio), entered, untaxed]
+            for taxes, (entered, untaxed) in totals.items()
+            if not currency.is_zero(untaxed)
+        ]
+        if not groups:
+            return []
+
+        def untaxed_effect(taxes, discount):
+            return taxes.compute_all(
+                discount, currency, 1.0, product=product, partner=self.partner_id
+            )["total_excluded"]
+
+        residual = currency.round(
+            amount - sum(untaxed_effect(g[0], g[1]) for g in groups)
+        )
+        if not currency.is_zero(residual):
+            largest = max(groups, key=lambda g: abs(g[3]))
+            # back to the price convention of that group (tax included or not)
+            largest[1] = currency.round(largest[1] + residual * largest[2] / largest[3])
+        return [(taxes, discount) for taxes, discount, _entered, _untaxed in groups]
 
     @api.model
     def _global_discount_is_number(self, value):
@@ -299,9 +333,11 @@ class GlobalDiscountMixin(models.AbstractModel):
         keys = ("name", "product_id", "price_unit", "product_uom_qty",
                 "product_qty")
 
+        tax_field = self._global_discount_tax_field()
+
         # price_unit is stored unrounded (min_display_digits only,
-        # sale/models/sale_order_line.py:180,
-        # purchase/models/purchase_order_line.py:40), so the values written
+        # sale/models/sale_order_line.py:175,
+        # purchase/models/purchase_order_line.py:39), so the values written
         # come back as they were and compare exactly.
         def signature(values):
             return tuple(
@@ -309,7 +345,7 @@ class GlobalDiscountMixin(models.AbstractModel):
             ) + (tuple(sorted(values["tax_ids"])),)
 
         wanted = sorted(
-            signature(dict(vals, tax_ids=vals["tax_ids"][0][2]))
+            signature(dict(vals, tax_ids=vals[tax_field][0][2]))
             for vals in lines_vals
         )
         existing = sorted(
@@ -321,7 +357,7 @@ class GlobalDiscountMixin(models.AbstractModel):
                 if "product_uom_qty" in line._fields else None,
                 "product_qty": line["product_qty"]
                 if "product_qty" in line._fields else None,
-                "tax_ids": line.tax_ids.ids,
+                "tax_ids": line[tax_field].ids,
             })
             for line in current
         )

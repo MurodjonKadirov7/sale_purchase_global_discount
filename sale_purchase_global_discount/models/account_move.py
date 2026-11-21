@@ -7,12 +7,17 @@ class AccountMove(models.Model):
     _inherit = "account.move"
 
     def _get_move_lines_to_report(self):
-        # The invoice PDF (account/views/report_invoice.xml:168) prints these
-        # lines. The discount is not one of them: it is printed once, in the
-        # totals.
-        return super()._get_move_lines_to_report().filtered(
-            lambda line: not line.is_global_discount
-        )
+        """The lines the invoice PDF prints (views/report_templates.xml).
+
+        18.0 has no such hook (19.0 added it): the report sorts
+        invoice_line_ids inline (account/views/report_invoice.xml:137), so the
+        same sort is used here. The discount is not one of the lines: it is
+        printed once, in the totals."""
+        self.ensure_one()
+        return self.invoice_line_ids.sorted(
+            key=lambda line: (-line.sequence, line.date, line.move_name, -line.id),
+            reverse=True,
+        ).filtered(lambda line: not line.is_global_discount)
 
 
 class AccountMoveLine(models.Model):

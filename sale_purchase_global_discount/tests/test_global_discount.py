@@ -16,7 +16,7 @@ class TestGlobalDiscount(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env.user.group_ids = [
+        cls.env.user.groups_id = [
             Command.link(cls.env.ref('sales_team.group_sale_manager').id),
             Command.link(cls.env.ref('purchase.group_purchase_manager').id),
         ]
@@ -87,7 +87,7 @@ class TestGlobalDiscount(AccountTestInvoicingCommon):
                     'name': 'line',
                     'product_uom_qty': 1.0,
                     'price_unit': price,
-                    'tax_ids': [Command.set(taxes.ids if taxes else [])],
+                    'tax_id': [Command.set(taxes.ids if taxes else [])],
                 })
                 for price, taxes in lines
             ],
@@ -101,9 +101,9 @@ class TestGlobalDiscount(AccountTestInvoicingCommon):
                     'product_id': self.service.id,
                     'name': 'line',
                     'product_qty': 1.0,
-                    'product_uom_id': self.service.uom_id.id,
+                    'product_uom': self.service.uom_id.id,
                     'price_unit': price,
-                    'tax_ids': [Command.set(taxes.ids if taxes else [])],
+                    'taxes_id': [Command.set(taxes.ids if taxes else [])],
                 })
                 for price, taxes in lines
             ],
@@ -157,10 +157,10 @@ class TestGlobalDiscount(AccountTestInvoicingCommon):
         self.assertEqual(
             sum(discount_lines.mapped('price_subtotal')), -150.0)
         self.assertEqual(
-            discount_lines.filtered(lambda l: l.tax_ids == self.tax_10)
+            discount_lines.filtered(lambda l: l.tax_id == self.tax_10)
             .price_subtotal, -100.0)
         self.assertEqual(
-            discount_lines.filtered(lambda l: l.tax_ids == self.tax_20)
+            discount_lines.filtered(lambda l: l.tax_id == self.tax_20)
             .price_subtotal, -50.0)
         self.assertEqual(so.amount_untaxed, 1350.0)
         # (1000 - 100) * 10% + (500 - 50) * 20%
@@ -295,16 +295,12 @@ class TestGlobalDiscount(AccountTestInvoicingCommon):
         self.assertEqual(bill.amount_untaxed, 900.0)
 
     def test_purchase_discount_line_keeps_the_manual_price_guard(self):
-        """purchase.order.line.create copies price_unit into
-        technical_price_unit when the latter is falsy
-        (purchase/models/purchase_order_line.py:294-295), which cancels the
-        "price set by hand" guard of the price compute (line 407) and lets a
-        later write reprice the discount off the vendor price."""
+        """A later write on the discount line must not reprice it off the
+        product cost: 18.0 keeps the price of a line without vendor price
+        once it has one (purchase/models/purchase_order_line.py:353-359)."""
         po = self._purchase_order([(1000.0, None)])
         po.apply_global_discount(amount=100.0)
         discount_line = self._discount_lines(po)
-
-        self.assertEqual(discount_line.technical_price_unit, 0.0)
 
         discount_line.product_qty = 2.0
 
@@ -586,3 +582,42 @@ class TestGlobalDiscount(AccountTestInvoicingCommon):
         self.assertTrue(discount_aml.account_id)
         self.assertNotEqual(discount_aml.account_id, self.sale_discount_account)
         self.assertEqual(invoice.amount_untaxed, 900.0)
+
+    # ------------------------------------------------------------------
+    # 18.0: the split is computed by the module (no core engine for it)
+    # ------------------------------------------------------------------
+    def test_rounding_lands_on_the_requested_amount(self):
+        """Three tax groups, amounts that do not divide evenly: the rounding
+        of each group must not move the untaxed total off the target."""
+        tax_0 = self.env['account.tax'].create({
+            'name': 'Sale 0%',
+            'amount_type': 'percent',
+            'amount': 0.0,
+            'type_tax_use': 'sale',
+            'company_id': self.company.id,
+        })
+        so = self._sale_order([
+            (333.33, self.tax_10), (333.33, self.tax_20), (333.37, tax_0),
+        ])
+        before = so.amount_untaxed
+
+        so.apply_global_discount(amount=100.01)
+
+        self.assertEqual(len(self._discount_lines(so)), 3)
+        self.assertAlmostEqual(so.amount_untaxed, before - 100.01, places=2)
+
+    def test_tax_included_rounding_lands_on_the_requested_amount(self):
+        tax_incl = self.env['account.tax'].create({
+            'name': 'Sale 12% incl',
+            'amount_type': 'percent',
+            'amount': 12.0,
+            'type_tax_use': 'sale',
+            'price_include_override': 'tax_included',
+            'company_id': self.company.id,
+        })
+        so = self._sale_order([(1000.0, tax_incl), (777.77, tax_incl)])
+        before = so.amount_untaxed
+
+        so.apply_global_discount(amount=123.45)
+
+        self.assertAlmostEqual(so.amount_untaxed, before - 123.45, places=2)

@@ -14,7 +14,7 @@ class TestGlobalDiscountInput(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env.user.group_ids = [
+        cls.env.user.groups_id = [
             Command.link(cls.env.ref('sales_team.group_sale_manager').id),
             Command.link(cls.env.ref('purchase.group_purchase_manager').id),
         ]
@@ -43,7 +43,7 @@ class TestGlobalDiscountInput(AccountTestInvoicingCommon):
                 'product_id': self.service.id,
                 'product_uom_qty': 1.0,
                 'price_unit': price,
-                'tax_ids': [Command.clear()],
+                'tax_id': [Command.clear()],
             })] if lines else [],
         })
 
@@ -54,7 +54,7 @@ class TestGlobalDiscountInput(AccountTestInvoicingCommon):
                 'product_id': self.service.id,
                 'product_qty': 1.0,
                 'price_unit': 1000.0,
-                'tax_ids': [Command.clear()],
+                'taxes_id': [Command.clear()],
             })],
         })
 

@@ -8,17 +8,17 @@ import { SectionAndNoteListRenderer } from "@account/components/section_and_note
  * as "Global Discount".
  *
  * Both order line lists go through this renderer: sale's SaleOrderLineListRenderer
- * (sale/static/src/js/sale_order_line_field/sale_order_line_field.js:64) and
+ * (sale/static/src/js/sale_order_line_field/sale_order_line_field.js:18) and
  * purchase's ProductLabelSectionAndNoteListRender
  * (account/static/src/components/product_label_section_and_note_field/
- * product_label_section_and_note_field_o2m.js:10) both extend it. The rows
+ * product_label_section_and_note_field.js:16) both extend it. The rows
  * stay in the record list, so the column sums still include them; only the
  * <tr> is hidden. The list needs `is_global_discount` as a column
  * (column_invisible) for the value to be loaded.
  *
  * The discount lines sit at the end of the list (sequence 999), so from the
  * last visible row Tab and Enter would step into a hidden row and lose the
- * focus (web/static/src/views/list/list_renderer.js:1677-1700, 1738-1770
+ * focus (web/static/src/views/list/list_renderer.js:1385-1418 and 1451-1474
  * walk `list.records` by index). Those two keys therefore treat the last
  * visible row as the last row, exactly the way core does for the real one.
  */
@@ -44,41 +44,46 @@ patch(SectionAndNoteListRenderer.prototype, {
         return records.slice(index + 1).every((r) => r.data.is_global_discount);
     },
 
-    // Enter on the last visible row: core's "no next record" branch
-    // (list_renderer.js:1677-1700).
-    editNextRecord(record, group) {
-        if (!this.isLastVisibleRecord(record)) {
-            return super.editNextRecord(record, group);
+    // 18.0 handles both keys in onCellKeydownEditMode (no editNextRecord yet):
+    // core's "last row" branches of "tab" (list_renderer.js:1385-1418) and
+    // "enter" (list_renderer.js:1451-1474).
+    onCellKeydownEditMode(hotkey, cell, group, record) {
+        if (!["tab", "enter"].includes(hotkey) || !record || !this.isLastVisibleRecord(record)) {
+            return super.onCellKeydownEditMode(hotkey, cell, group, record);
         }
         const list = this.props.list;
-        if (this.lastIsDirty || !record.canBeAbandoned || this.displayRowCreates) {
+        if (hotkey === "tab") {
+            // Tab first moves to the next cell of the same row, as in core
+            // (list_renderer.js:1376-1378); only the last cell leaves the row.
+            if (this.applyCellKeydownEditModeStayOnRow(hotkey, cell, group, record)) {
+                return true;
+            }
+            if (this.displayRowCreates) {
+                if (record.isNew && !record.dirty) {
+                    list.leaveEditMode();
+                    return false;
+                }
+                const { context } = this.creates[0];
+                this.add({ context });
+                return true;
+            }
+            if (this.canCreate && !record.canBeAbandoned && (record.dirty || this.lastIsDirty)) {
+                this.add({ group });
+                return true;
+            }
+            return false;
+        }
+        if (!this.canCreate) {
+            list.leaveEditMode({ validate: true }).then((canProceed) => {
+                if (canProceed) {
+                    list.enterEditMode(list.records[0]);
+                }
+            });
+        } else if (this.lastIsDirty || !record.canBeAbandoned || this.displayRowCreates) {
             this.add({ group });
         } else {
             list.enterEditMode(list.records[0]);
         }
-    },
-
-    // Tab on the last visible row: core's "last row" branch
-    // (list_renderer.js:1738-1770).
-    onCellKeydownEditMode(hotkey, cell, group, record) {
-        if (hotkey !== "tab" || !record || !this.isLastVisibleRecord(record)) {
-            return super.onCellKeydownEditMode(hotkey, cell, group, record);
-        }
-        const list = this.props.list;
-        const isDirty = record.dirty || this.lastIsDirty;
-        if (this.displayRowCreates) {
-            if (!isDirty && record.isNew) {
-                list.leaveEditMode();
-                return false;
-            }
-            const { context } = this.controls[0];
-            this.add({ context });
-            return true;
-        }
-        if (isDirty && this.canCreate) {
-            this.add({ group });
-            return true;
-        }
-        return false;
+        return true;
     },
 });

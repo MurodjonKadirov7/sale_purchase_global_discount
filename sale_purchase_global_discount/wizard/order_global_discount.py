@@ -34,7 +34,7 @@ class OrderGlobalDiscount(models.TransientModel):
 
     # Percentage in the 0-100 range (no 'percentage' widget on the field, which
     # would store it as a ratio - web/static/src/views/fields/percentage/
-    # percentage_field.js:20-28).
+    # percentage_field.js, parsers.js:156-163).
     discount_percentage = fields.Float(
         string="Discount",
         digits="Discount",
@@ -134,7 +134,7 @@ class OrderGlobalDiscount(models.TransientModel):
         """The order the dialog acts on.
 
         Deliberately not named `_order`: that name is the model's SQL ordering
-        (odoo/addons/base/models/ir_model.py:438 reads `model._order` when
+        (odoo/addons/base/models/ir_model.py:424 reads `model._order` when
         reflecting models), and shadowing it with a method makes the install
         blow up with "can't adapt type 'method'".
         """

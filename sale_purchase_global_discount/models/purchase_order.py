@@ -10,7 +10,7 @@ class PurchaseOrder(models.Model):
     _inherit = ["purchase.order", "global.discount.mixin"]
 
     # Declared here rather than on the mixin: a Monetary field needs its
-    # currency field on the same model (odoo/orm/fields_numeric.py:230-233).
+    # currency field on the same model (odoo/fields.py:1737-1745).
     amount_before_discount = fields.Monetary(
         string="Subtotal Before Global Discount",
         compute="_compute_global_discount_amounts",
@@ -31,18 +31,19 @@ class PurchaseOrder(models.Model):
 
     def _global_discount_check_editable(self):
         self.ensure_one()
-        # purchase.order has no 'done' state in 19; a finished order is a
-        # locked one (purchase/models/purchase_order.py:105-116).
-        if self.state == "cancel" or self.locked:
+        # 18.0: a finished purchase order is in the 'done' (Locked) state;
+        # purchase.order has no `locked` field yet
+        # (purchase/models/purchase_order.py:99-106).
+        if self.state in ("cancel", "done"):
             raise UserError(_(
                 "A cancelled or locked order cannot be discounted."
             ))
 
     def _global_discount_lines_deletable(self):
         self.ensure_one()
-        # Lines of a confirmed order cannot be deleted
-        # (purchase/models/purchase_order_line.py:327-332).
-        return self.state != "purchase"
+        # Lines of a confirmed or locked order cannot be deleted
+        # (purchase/models/purchase_order_line.py:227-231).
+        return self.state not in ("purchase", "done")
 
     def _global_discount_zeroed_line_vals(self):
         return {"product_qty": 0.0, "qty_received_manual": 0.0}
@@ -51,36 +52,36 @@ class PurchaseOrder(models.Model):
         self.ensure_one()
         return get_lang(self.env, self.partner_id.lang).code
 
-    def _global_discount_post_create(self, lines):
-        # purchase.order.line.create copies price_unit into
-        # technical_price_unit whenever the latter is falsy
-        # (purchase/models/purchase_order_line.py:294-295), which cancels the
-        # "price set by hand" guard of
-        # _compute_price_unit_and_date_planned_and_name (line 407) and lets
-        # the next write on the line reprice the discount away.
-        lines.write({"technical_price_unit": 0.0})
+    def _global_discount_tax_field(self):
+        # 18.0: purchase.order.line.taxes_id (purchase/models/purchase_order_line.py:33)
+        return "taxes_id"
 
-    def _global_discount_line_vals(self, base_line, description):
+    def _global_discount_qty_field(self):
+        # purchase.order.line uses product_qty, not product_uom_qty
+        # (purchase/models/purchase_order_line.py:21).
+        return "product_qty"
+
+    def _global_discount_line_vals(self, product, taxes, discount, description):
         self.ensure_one()
-        product = base_line["product_id"]
+        # 18.0 has no technical_price_unit on purchase lines: the price
+        # written here stays, the price compute leaving a line without vendor
+        # price alone once it has a price
+        # (purchase/models/purchase_order_line.py:353-359).
         return {
             "name": description,
             "product_id": product.id,
-            # purchase.order.line uses product_qty, not product_uom_qty
-            # (purchase/models/purchase_order_line.py:23).
-            "product_qty": base_line["quantity"],
-            "product_uom_id": product.uom_id.id,
-            "price_unit": base_line["price_unit"],
-            # Reset right after the create, see _global_discount_post_create.
-            "technical_price_unit": 0,
-            "tax_ids": [fields.Command.set(base_line["tax_ids"].ids)],
+            "product_qty": 1.0,
+            # 18.0: purchase.order.line.product_uom
+            # (purchase/models/purchase_order_line.py:34).
+            "product_uom": product.uom_id.id,
+            "price_unit": -discount,
+            "taxes_id": [fields.Command.set(taxes.ids)],
             "date_planned": self.date_planned or fields.Datetime.now(),
             # A service product is billed on ordered quantities
-            # (purchase/models/product.py:23-29 forces purchase_method to
+            # (purchase/models/product.py:25-31 forces purchase_method to
             # 'purchase'), so this is only needed for the case where the
-            # configured discount product is billed on received quantities
-            # (purchase/models/purchase_order_line.py:170-175).
-            "qty_received_manual": base_line["quantity"],
+            # configured discount product is billed on received quantities.
+            "qty_received_manual": 1.0,
             "sequence": self._GLOBAL_DISCOUNT_SEQUENCE,
             "is_global_discount": True,
         }
@@ -105,7 +106,7 @@ class PurchaseOrderLine(models.Model):
             account = self.company_id.purchase_global_discount_account_id
             if account:
                 # Same fiscal mapping core applies to the product account
-                # (account/models/account_move_line.py:655).
+                # (account/models/account_move_line.py:602).
                 account = self.order_id.fiscal_position_id.map_account(account)
                 values["account_id"] = account.id
         return values

@@ -9,9 +9,9 @@ class SaleOrder(models.Model):
     _inherit = ["sale.order", "global.discount.mixin"]
 
     # Declared here rather than on the mixin: a Monetary field needs its
-    # currency field on the same model (odoo/orm/fields_numeric.py:230-233).
+    # currency field on the same model (odoo/fields.py:1737-1745).
     # The label may not be "Amount Before Discount", already taken by
-    # amount_undiscounted (sale/models/sale_order.py:295).
+    # amount_undiscounted (sale/models/sale_order.py:288-290).
     amount_before_discount = fields.Monetary(
         string="Subtotal Before Global Discount",
         compute="_compute_global_discount_amounts",
@@ -33,8 +33,8 @@ class SaleOrder(models.Model):
     def _global_discount_check_editable(self):
         self.ensure_one()
         # A cancelled or locked order refuses any change on its lines
-        # (sale/models/sale_order.py:2260-2270,
-        # sale/models/sale_order_line.py:1404-1420).
+        # (sale/models/sale_order.py:2245-2255,
+        # sale/models/sale_order_line.py:1292-1330).
         if self._is_readonly():
             raise UserError(_(
                 "A cancelled or locked order cannot be discounted."
@@ -43,11 +43,11 @@ class SaleOrder(models.Model):
     def _global_discount_lines_deletable(self):
         self.ensure_one()
         # Lines of a confirmed order cannot be deleted
-        # (sale/models/sale_order_line.py:1465-1470).
+        # (sale/models/sale_order_line.py:1375-1397).
         return self.state != "sale"
 
     def _get_order_lines_to_report(self):
-        # The quotation PDF (sale/report/ir_actions_report_templates.xml:88)
+        # The quotation PDF (sale/report/ir_actions_report_templates.xml:71)
         # prints these lines. The discount is not one of them: it is printed
         # once, in the totals.
         return super()._get_order_lines_to_report().filtered(
@@ -61,19 +61,26 @@ class SaleOrder(models.Model):
         self.ensure_one()
         return self._get_lang()
 
-    def _global_discount_line_vals(self, base_line, description):
+    def _global_discount_tax_field(self):
+        # 18.0: sale.order.line.tax_id (sale/models/sale_order_line.py:159)
+        return "tax_id"
+
+    def _global_discount_qty_field(self):
+        return "product_uom_qty"
+
+    def _global_discount_line_vals(self, product, taxes, discount, description):
         self.ensure_one()
+        # Same values as core's discount line of 18.0
+        # (sale/wizard/sale_order_discount.py:57-71).
         return {
             "name": description,
-            "product_id": base_line["product_id"].id,
-            "product_uom_qty": base_line["quantity"],
-            "price_unit": base_line["price_unit"],
-            # Keep the base price the tax engine computed with; without it the
-            # line would be repriced from the pricelist on the next onchange.
+            "product_id": product.id,
+            "product_uom_qty": 1.0,
+            "price_unit": -discount,
+            # Keep the price as written; without it the line would be
+            # repriced from the pricelist on the next onchange.
             "technical_price_unit": 0,
-            "tax_ids": [fields.Command.set(base_line["tax_ids"].ids)],
-            "extra_tax_data": self.env["account.tax"]
-            ._export_base_line_extra_tax_data(base_line),
+            "tax_id": [fields.Command.set(taxes.ids)],
             "sequence": self._GLOBAL_DISCOUNT_SEQUENCE,
             "is_global_discount": True,
         }
@@ -98,7 +105,7 @@ class SaleOrderLine(models.Model):
             account = self.company_id.sale_global_discount_account_id
             if account:
                 # Same fiscal mapping core applies to the product account
-                # (account/models/account_move_line.py:655).
+                # (account/models/account_move_line.py:602).
                 account = self.order_id.fiscal_position_id.map_account(account)
                 values["account_id"] = account.id
         return values

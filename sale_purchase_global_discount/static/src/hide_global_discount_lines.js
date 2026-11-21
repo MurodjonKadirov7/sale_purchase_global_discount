@@ -64,6 +64,11 @@ patch(SectionAndNoteListRenderer.prototype, {
         if (hotkey !== "tab" || !record || !this.isLastVisibleRecord(record)) {
             return super.onCellKeydownEditMode(hotkey, cell, group, record);
         }
+        // Tab first moves to the next cell of the same row, as in core
+        // (list_renderer.js:1727-1729); only the last cell leaves the row.
+        if (this.applyCellKeydownEditModeStayOnRow(hotkey, cell, group, record)) {
+            return true;
+        }
         const list = this.props.list;
         const isDirty = record.dirty || this.lastIsDirty;
         if (this.displayRowCreates) {

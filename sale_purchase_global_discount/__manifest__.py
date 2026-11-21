@@ -2,7 +2,7 @@
 # Copyright todoo.uz. License OPL-1 (Odoo Proprietary License v1.0).
 {
     "name": "Global Discount on Sales and Purchases",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.1.1",
     "category": "Sales/Sales",
     "summary": "Global discount on sales and purchase orders: type a percentage or the final total, taxes stay correct and the discount is posted on its own account",
     "description": """

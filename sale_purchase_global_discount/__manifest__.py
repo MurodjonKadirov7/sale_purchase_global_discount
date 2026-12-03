@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-# Copyright todoo.uz. License OPL-1 (Odoo Proprietary License v1.0).
+# Copyright todoo.uz. License LGPL-3 (GNU Lesser General Public License v3).
 {
     "name": "Global Discount on Sales and Purchases",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.1",
     "category": "Sales/Sales",
     "summary": "Global discount on sales and purchase orders: type a percentage or the final total, taxes stay correct and the discount is posted on its own account",
     "description": """
@@ -27,9 +27,7 @@ journal item instead of being melted into the product accounts.
     "author": "todoo.uz",
     "website": "https://todoo.uz",
     "support": "info@todoo.uz",
-    "license": "OPL-1",
-    "price": 5.00,
-    "currency": "USD",
+    "license": "LGPL-3",
     "images": ["static/description/banner.png"],
     "depends": [
         "sale",
